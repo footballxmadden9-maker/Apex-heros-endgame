@@ -954,10 +954,20 @@
     </div>
     <div class="hq-body" id="hqBody"></div>
     <div class="hq-footer">
-      <span style="font-size:12px;color:var(--text-muted);" id="hqHint">Earn tokens from combos, stylish swings, perfect dodges &amp; bosses. Progress auto-saves.</span>
-      <div style="display:flex;gap:8px;">
-        <button class="btn" id="btnResetSave" style="font-size:11px;padding:7px 12px;color:#ff9494;border-color:rgba(255,100,100,0.3);">Reset Save</button>
-        <button class="btn btn-primary" id="btnResumeHQ">Resume Action</button>
+      <span style="font-size:12px;color:var(--text-muted);" id="hqHint">Earn tokens from combos, stylish swings, perfect dodges &amp; bosses. Progress auto-saves.</
+document.getElementById('btnManualSave').addEventListener('click', () => {
+  const hint = document.getElementById('hqHint');
+
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    hint.textContent = '✅ GAME SAVED SUCCESSFULLY!';
+    hint.style.color = '#38e596';
+  } catch (error) {
+    hint.textContent = '❌ SAVE FAILED. Check browser storage.';
+    hint.style.color = '#ff9494';
+  }
+});
+
       </div>
     </div>
   </div>
